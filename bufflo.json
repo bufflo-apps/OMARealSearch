@@ -3,7 +3,7 @@
  "name": "OMARealSearch",
  "repo_name": "OMARealSearch",
  "kind": "linux",
- "version": "v6",
+ "version": "v7",
  "display_version": "0.6.0",
  "released_at": "2026-12-24",
  "summary": "Everything-style instant file name search over a local index + source content search. Rust+Tauri, 10 themes, English default / Korean saved.",
@@ -19,7 +19,7 @@
  "install_en": "",
  "file_name": "",
  "github_url": "https://github.com/bufflo-apps/OMARealSearch",
- "download_url": "https://github.com/bufflo-apps/OMARealSearch/releases/download/v0.6.0/OMARealSearch_0.6.0_amd64.deb",
+ "download_url": "https://github.com/bufflo-apps/OMARealSearch/releases/download/v0.6.0/OMA-RealSearch_0.7.0_amd64.deb",
  "icon_url": "https://raw.githubusercontent.com/bufflo-apps/OMARealSearch/main/docs/icon.png",
  "screenshot_url": ""
 }
