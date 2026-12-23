@@ -1,0 +1,79 @@
+{
+  "apps": [
+    {
+      "id": "omarealsearch",
+      "name": "OMA Real Search",
+      "kind": "desktop",
+      "latest": "v6",
+      "zip_prefix": "omarealsearch",
+      "design": "Everything-style instant file name search over a local index + source content search. Rust+Tauri, 10 themes, English default / Korean saved.",
+      "features": [
+        "Name index over home + mounts, instant token search, ext:/dir: filters, sort, open/folder/copy path",
+        "Source content search: extension filter, case/regex options, file+line+preview",
+        "Index status, manual rebuild, auto refresh default off, excluded folders setting",
+        "KDE Plasma panel widget launch: --query / --source command line arguments",
+        "v3 unified search: one query shows file-name + source-content results together (All/Name/Source modes)",
+        "v3 speed: cached lowercase haystack, parallel search, binary index, incremental refresh, result cap + show more",
+        "v5 memory fix: compact arena index (path stored once, 71 B/entry at 1M synthetic), Arc-shared index (no per-search deep clone), hard memory/entry caps with partial-index warning",
+        "v5 caps in Settings: memory limit MB (default 1024), max entries (default 2,000,000), max source file KB (default 1024); streamed content search with early stop; system/nested-mount folders never walked",
+        "Common progress status window: job name, current item, % + bar, done/total count and elapsed time while working; completion notice with Close button, error notice on failure. Unknown totals show an animated indeterminate bar (no fake %)."
+      ],
+      "memo": "OneMoreApp public name OMA Real Search. v5 emergency memory fix after v4 OOM-killed at ~9.5 GB anon RSS on Bufflo PC. PC build/run not yet confirmed.",
+      "links": [],
+      "github": "",
+      "site": "",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2026-12-22",
+          "note": "First version: name index + instant search, source content search, index settings, 10 themes, EN/KO.",
+          "blocked": false,
+          "status": "",
+          "memo": ""
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-22",
+          "note": "--query/--source arguments for KDE Plasma panel widget; query prefilled and searched on start.",
+          "blocked": false,
+          "status": "",
+          "memo": ""
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-22",
+          "note": "Unified one-box search (name+source together, All/Name/Source). Speed: parallel name/content search, cached lowercase, binary index (index.bin), incremental refresh, debounce, 200-row progressive rendering, index memory display.",
+          "blocked": true,
+          "status": "빌드 오류, 빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v4",
+          "date": "2026-12-22",
+          "note": "Build fix only: renamed start_query/start_source locals that shadowed the initial_query Tauri command (E0618 on Bufflo PC). Unified search and speed features unchanged. OOM-killed on Bufflo PC at ~9.5 GB anon RSS (four Strings per entry + whole-index deep clone per search). Do not build.",
+          "blocked": true,
+          "status": "OOM, 빌드 금지",
+          "memo": ""
+        },
+        {
+          "version": "v5",
+          "date": "2026-12-22",
+          "note": "Emergency memory fix: arena index (path once + fixed record, no name/dir/lowercase duplicates), Arc-shared index with zero deep clones, hard caps (default 1 GB / 2M entries) with partial-index warning, streamed content search with size/result caps and early stop, system prefixes and nested mounts never walked, index+RSS memory display. Synthetic 1M entries: 327 MB (v4) / 626 MB with one search clone -> 69 MB RSS delta (v5).",
+          "blocked": false,
+          "status": "",
+          "memo": ""
+        },
+        {
+          "version": "v6",
+          "date": "2026-12-23",
+          "note": "Common progress status: index rebuild (manual and auto-refresh) shows the status window with roots, elapsed and completion/error notice; searches slower than 800 ms show a searching window with result counts on completion. Memory caps unchanged.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        }
+      ],
+      "last_run_method": "",
+      "alarm_seen_version": ""
+    }
+  ]
+}

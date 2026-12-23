@@ -1,0 +1,85 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);
+  font:13px/1.45 "Noto Sans","Noto Sans KR",sans-serif}
+#toolbar{display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:var(--panel);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px}
+.tab{padding:5px 14px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel2);color:var(--text);cursor:pointer}
+.tab.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.spacer{flex:1}
+.muted{color:var(--muted);font-size:12px}
+button,select,input,textarea{background:var(--input);color:var(--text);
+  border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit}
+button{cursor:pointer}
+button:hover{background:var(--hover)}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+section{flex:1;display:flex;flex-direction:column;min-height:0}
+.searchrow{display:flex;gap:8px;align-items:center;padding:10px}
+.searchrow.sub{padding-top:0}
+#nameQuery,#srcQuery{flex:1;font-size:16px;padding:9px 12px}
+#srcExts{width:230px}
+#srcRoot{flex:1}
+.chk{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.tablewrap{flex:1;overflow:auto;background:var(--panel);
+  margin:0 10px 10px;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse}
+thead th{position:sticky;top:0;background:var(--panel2);text-align:left;
+  padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+tbody td{padding:4px 10px;border-bottom:1px solid var(--line-soft);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:640px}
+tbody tr{cursor:default}
+tbody tr:hover{background:var(--hover)}
+tbody tr.sel{background:var(--sel)}
+td.num,th.num{text-align:right}
+td.path,td.text{color:var(--muted)}
+td.text{font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre}
+#ctxMenu{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:4px;display:flex;flex-direction:column;min-width:160px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#ctxMenu button{border:none;background:none;text-align:left;padding:6px 10px}
+#ctxMenu button:hover{background:var(--hover)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:10px;width:560px;max-width:92vw}
+dialog label{display:block;margin:10px 0 4px}
+dialog textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px}
+.dlgbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#statusbar{display:flex;gap:12px;align-items:center;padding:5px 12px;
+  background:var(--footer);border-top:1px solid var(--line);font-size:12px}
+.version{color:var(--muted)}
+.spin::after{content:" ⏳"}
+
+.resultwrap{flex:1;overflow:auto;display:flex;flex-direction:column;min-height:0}
+.resultwrap .tablewrap{flex:none;overflow:visible}
+.grouphead{padding:6px 12px 2px;font-weight:600}
+.morebtn{margin:0 10px 8px;align-self:flex-start}
+#query{flex:1;font-size:16px;padding:9px 12px}
+
+/* ===== Common progress status window (2026-12-23) — pastel/caramel, theme vars ===== */
+.oma-prog{position:fixed;right:18px;bottom:44px;z-index:9999;width:min(390px,92vw);
+  background:var(--panel);color:var(--text);border:1.5px solid var(--line);border-radius:16px;
+  padding:13px 15px 11px;box-shadow:0 14px 38px rgba(90,60,25,.30);font-size:13px}
+.oma-prog[hidden]{display:none!important}
+.oma-prog.is-done{border-color:var(--accent)}
+.oma-prog.is-error{border-color:var(--danger)}
+.oma-prog-head{display:flex;align-items:center;gap:10px}
+.oma-prog-title{flex:1;font-weight:700;word-break:break-all}
+.oma-prog.is-error .oma-prog-title{color:var(--danger)}
+.oma-prog-close{flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+  border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:12px}
+.oma-prog-close:hover{background:var(--hover)}
+.oma-prog-close[hidden]{display:none!important}
+.oma-prog-current{margin-top:5px;color:var(--muted);font-size:12px;word-break:break-all;
+  white-space:pre-line;max-height:84px;overflow-y:auto}
+.oma-prog-current:empty{display:none}
+.oma-prog-bar{margin-top:9px;height:13px;border-radius:999px;overflow:hidden;
+  background:var(--panel2);border:1px solid var(--line-soft);position:relative}
+.oma-prog-fill{height:100%;width:0;border-radius:999px;transition:width .18s ease;
+  background:linear-gradient(90deg,var(--accent),var(--accent2,var(--accent)))}
+.oma-prog.is-error .oma-prog-fill{background:var(--danger)}
+.oma-prog-fill.indeterminate{width:38%!important;position:absolute;left:0;
+  animation:oma-prog-slide 1.15s ease-in-out infinite alternate}
+@keyframes oma-prog-slide{from{left:0}to{left:62%}}
+.oma-prog-meta{margin-top:7px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}

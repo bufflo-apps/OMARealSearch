@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA Real Search</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="toolbar">
+  <div class="tabs" id="modeTabs">
+    <button class="tab active" data-mode="all" data-i18n="modeAll">All</button>
+    <button class="tab" data-mode="name" data-i18n="tabName">Name</button>
+    <button class="tab" data-mode="source" data-i18n="tabSource">Source</button>
+  </div>
+  <div class="spacer"></div>
+  <span id="indexInfo" class="muted"></span>
+  <button id="rebuildBtn" data-i18n="rebuild">Rebuild Index</button>
+  <button id="settingsBtn" data-i18n="settings">Settings</button>
+  <select id="themeSel" title="Theme"></select>
+  <select id="langSel" title="Language">
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+  </select>
+</header>
+
+<section id="mainPane">
+  <div class="searchrow">
+    <input id="query" type="text" autocomplete="off" spellcheck="false"
+      placeholder="Search file names + source content…  (ext:rs, dir:)">
+    <input id="srcExts" type="text" autocomplete="off" spellcheck="false" placeholder="src ext: rs,js,py">
+    <label class="chk"><input type="checkbox" id="srcCase"> <span data-i18n="case">Case</span></label>
+    <label class="chk"><input type="checkbox" id="srcRegex"> <span data-i18n="regex">Regex</span></label>
+    <button id="goBtn" data-i18n="search">Search</button>
+  </div>
+  <div class="resultwrap">
+    <div class="grouphead" id="nameHead"></div>
+    <div class="tablewrap"><table id="nameTable"><thead><tr>
+      <th data-sort="name" data-i18n="colName">Name</th>
+      <th data-sort="path" data-i18n="colPath">Path</th>
+      <th data-sort="size" class="num" data-i18n="colSize">Size</th>
+      <th data-sort="date" data-i18n="colDate">Modified</th>
+    </tr></thead><tbody id="nameBody"></tbody></table></div>
+    <button id="moreName" class="morebtn" hidden></button>
+    <div class="grouphead" id="srcHead"></div>
+    <div class="tablewrap"><table id="srcTable"><thead><tr>
+      <th data-i18n="colFile">File</th><th class="num" data-i18n="colLine">Line</th>
+      <th data-i18n="colText">Text</th>
+    </tr></thead><tbody id="srcBody"></tbody></table></div>
+    <button id="moreSrc" class="morebtn" hidden></button>
+  </div>
+</section>
+
+<div id="ctxMenu" hidden>
+  <button data-act="open" data-i18n="ctxOpen">Open</button>
+  <button data-act="folder" data-i18n="ctxFolder">Open Folder</button>
+  <button data-act="copy" data-i18n="ctxCopy">Copy Path</button>
+</div>
+
+<dialog id="settingsDlg">
+  <h3 data-i18n="settings">Settings</h3>
+  <label data-i18n="roots">Index roots (one per line)</label>
+  <textarea id="setRoots" rows="4"></textarea>
+  <label data-i18n="excludes">Excluded folder names (comma separated)</label>
+  <textarea id="setExcludes" rows="3"></textarea>
+  <label class="chk"><input type="checkbox" id="setAuto">
+    <span data-i18n="autoRefresh">Auto refresh index</span></label>
+  <label><span data-i18n="memLimit">Memory limit (MB)</span>
+    <input id="setMemLimit" type="number" min="64" max="16384" step="64" style="width:90px"></label>
+  <label><span data-i18n="maxEntries">Max index entries</span>
+    <input id="setMaxEntries" type="number" min="10000" max="20000000" step="100000" style="width:120px"></label>
+  <label><span data-i18n="maxContentKb">Max source file (KB)</span>
+    <input id="setMaxContentKb" type="number" min="16" max="16384" step="64" style="width:90px"></label>
+  <label><span data-i18n="every">every</span>
+    <input id="setMinutes" type="number" min="1" max="1440" style="width:70px">
+    <span data-i18n="minutes">minutes</span></label>
+  <div class="dlgbtns">
+    <button id="setCancel" data-i18n="cancel">Cancel</button>
+    <button id="setSave" class="primary" data-i18n="save">Save</button>
+  </div>
+</dialog>
+
+<footer id="statusbar">
+  <span id="statusText"></span>
+  <span class="spacer"></span>
+  <span id="demoBadge" class="muted" hidden>DEMO</span>
+  <span class="version">omarealsearch-v6 · v0.6.0</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
