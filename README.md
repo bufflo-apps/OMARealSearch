@@ -1,5 +1,7 @@
 # OMA Real Search
 
+![OMA-RealSearch screenshot](docs/screenshot.png)
+
 Instant file-name search for the whole disk (Everything-style) plus source
 code content search. OneMoreApp utility, Rust + Tauri.
 
